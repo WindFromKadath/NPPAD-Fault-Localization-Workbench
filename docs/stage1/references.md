@@ -1,0 +1,5 @@
+# Stage 1 参考论文
+
+1. **Qi, B., Xiao, X., Liang, J., et al. (2022).** *An open time-series simulated dataset covering various accidents for nuclear power plants*. Scientific Data, 9, 766。读 Data Records、Table 1 和 Box 2–6。用于解释工况目录、运行时序、事件报告和变量字典，支撑来源审计和标签核对。[正式发表页](https://doi.org/10.1038/s41597-022-01879-1)
+2. **Zhang, T., Guo, J., Guo, C., Jia, Q., & Huang, X. (2026).** *An interpretable fault diagnosis framework for nuclear power plant via graph representation and multi-task learning*. Reliability Engineering & System Safety, 267, 111802。读 §5.1–5.2、Fig. 8 和 Tables 3–4。用其 PWR 区域图和测点关系定义候选拓扑，按实际 CSV 核验通道映射。Table 4 对应闭集分类，Stage 1 单独建立侧别定位评测。[正式发表页](https://doi.org/10.1016/j.ress.2025.111802)
+3. **Sun, Q., Han, Y., Mao, J., Shen, H., & Liu, J. (2026).** *Mechanism-Aligned Nuclear Power Plant Accident Diagnosis via Physically Guided Concepts and Evidence Paths*. Applied Sciences, 16(12), 5930。读附录 A、B 的 Tables A3–A4。借鉴测点到区域的映射及 `no-direct-cue` 对照。论文的受影响节点和证据边标签来自机制规则，本阶段的侧别真值从仿真场景与来源记录核对。[开放原文](https://doi.org/10.3390/app16125930)

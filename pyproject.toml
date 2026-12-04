@@ -1,0 +1,11 @@
+[project]
+name = "nppad-fault-localization-workbench"
+version = "0.1.0"
+description = "A staged evaluation design for fault-source localization on public NPPAD simulations."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []
+
+[tool.uv]
+package = false

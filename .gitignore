@@ -1,0 +1,34 @@
+# Local Python environments and tooling
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Local data, working files and run artifacts
+/data/raw/
+/data/processed/
+/data/private/
+/outputs/
+/tmp/
+*.mdb
+*.accdb
+*.pdf
+*.docx
+*.pt
+*.pth
+*.safetensors
+
+# Local configuration and editor state
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
