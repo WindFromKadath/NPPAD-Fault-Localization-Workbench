@@ -7,6 +7,8 @@ This repository plans a reproducible evaluation of fault-source localization on 
 | Current scope | Entry point |
 | --- | --- |
 | Stage 1 task definition, controls and acceptance criteria | [Stage 1 design](docs/stage1/README.md) |
+| Stage 1 freezing, evaluation & bootstrap pipeline | [Stage 1 scripts](src/stage1/run_stage1.py) |
+| 18-region & 96-variable physical graph builders & explorer | [Graph builders](src/graph/build_full_plant_graph.py) |
 | Dataset provenance, source alignment and local paths | [Data guide](data/README.md) |
 | Three papers needed for the design | [References](docs/stage1/references.md) |
 | Repository history | [Changelog](CHANGELOG.md) |
@@ -20,7 +22,7 @@ uv sync --locked
 uv run --locked python --version
 ```
 
-The project pins Python 3.12.14. The Stage 1 environment is dependency-free and the repository currently contains the design and acceptance criteria.
+The project pins Python 3.12.14. The base environment is dependency-free (`dependencies = []`) and the repository includes the Stage 1 execution pipeline (`src/stage1/`) alongside the 18-region / 96-variable physical graph builders and interactive explorer (`src/graph/`).
 
 ## License and data
 
