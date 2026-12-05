@@ -106,6 +106,15 @@ def extract_region_onset_features(
 
     for r in regions:
         chs = region_to_channels[r]
+        if not chs:
+            region_series[r] = [0.0] * n_points
+            window_max_score[r] = 0.0
+            window_top_ch[r] = "NONE"
+            onset_step[r] = NO_BREACH_STEP
+            onset_time_s[r] = None
+            onset_step_score[r] = 0.0
+            onset_top_ch[r] = "NONE"
+            continue
         # Per-time-step max across channels belonging to region r
         r_series: list[float] = []
         r_step_ch: list[str] = []
