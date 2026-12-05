@@ -36,4 +36,4 @@
 2. 先走通 E1、E2 与 E3 的固定窗对照，用既有 A/B 数据检查流程。随后按相同协议评估多区域样本。
 3. 在满足条件的同批轨迹上完成 E4 的停堆窗口对照，最后按 E3 的固定窗完成 E5 的工程先验对照。
 
-本页记录 Stage 2 初步方案。五组 Hit@1、采用的样本数以及最终阈值留待实验配置冻结和执行后填写。[Stage 1 参考资料](../stage1/references.md) | [Stage 2 参考论文](./references.md) | [E1/E1.1 基线与尺度修正记录](./e1_baseline_and_scale_design_notes.md) | [E2/E2.1 首批越限与分解对齐记录](./e2_onset_design_notes.md) | [E3/E3.1 已知因果图与 CCPG 对齐记录](./e3_graph_design_notes.md) | [E4 停堆截窗对照记录](./e4_scram_design_notes.md)
+本页记录 Stage 2 初步方案。五组 Hit@1、采用的样本数以及最终阈值留待实验配置冻结和执行后填写。[Stage 1 参考资料](../stage1/references.md) | [Stage 2 参考论文](./references.md) | [E1/E1.1 基线与尺度修正记录](./e1_baseline_and_scale_design_notes.md) | [E2/E2.1 首批越限与分解对齐记录](./e2_onset_design_notes.md) | [E3/E3.1 已知因果图与 CCPG 对齐记录](./e3_graph_design_notes.md) | [E4/E4.1 停堆截窗与 MFM 一致性记录](./e4_scram_design_notes.md)
