@@ -6,9 +6,10 @@
 
 ## 当前阶段
 
-Stage 1 数据冻结、防泄漏审计与同口径对比实验已完成；同时已建立 18 物理区域节点 + 96 运行变量的双形态基础物理图谱与交互式可视化工具（`src/stage1/` 与 `src/graph/`）。[Stage 1 任务设计与验收](docs/stage1/README.md) · [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
+Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 `E1–E5.1`，`test_178 Hit@1 = 0.9775`）与 **Stage 3（70 维零泄漏变量级全量对齐 `S3.0–S3.5`，`V-E5-LagCap = 0.9775` 窗口不变性 + 数据驱动图对照 + 泄漏取证 + 压力测试）均已全部完成并通过跨阶段校验**。
 
-Stage 2 初步设计已整理，按五步消融评估多场景的早期故障源区域定位。[Stage 2 初步设计](docs/stage2/README.md)
+- [Stage 1 任务设计与验收](docs/stage1/README.md) · [Stage 2 五步消融文档](docs/stage2/README.md) · [Stage 3 路线总览](docs/stage3/README.md) · [**Stage 1–3 全景对齐总验收报告（S3.5）**](docs/stage3/stage3_final_summary.md)
+- [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
 
 ## 基础环境
 

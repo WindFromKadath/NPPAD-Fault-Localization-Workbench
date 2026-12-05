@@ -27,7 +27,7 @@
 | **`S3.2`** | **数据驱动因果图 vs 已知物理变量图 & 扰动曲线** | **已完成** | [run_s3_2_data_driven_graph.py](../../src/stage3/run_s3_2_data_driven_graph.py)、[s3_2_graph_source_notes.md](./s3_2_graph_source_notes.md)、`outputs/stage3/s3_2_*` |
 | **`S3.3`** | **长事故窗停堆截窗复现 & 特征泄漏反事实审计（`AUDIT-ONLY`）** | **已完成** | [run_s3_3_longwindow_and_leak_audit.py](../../src/stage3/run_s3_3_longwindow_and_leak_audit.py)、[s3_3_window_leak_audit.md](./s3_3_window_leak_audit.md)、`outputs/stage3/s3_3_*` |
 | **`S3.4`** | **`LOF / TT` 极端边界对齐、“锁孔效应”遮蔽、测量噪声与锚点漂移压力测试** | **已完成** | [run_s3_4_edge_cases_and_masking.py](../../src/stage3/run_s3_4_edge_cases_and_masking.py)、[s3_4_robustness_notes.md](./s3_4_robustness_notes.md)、`outputs/stage3/s3_4_*` |
-| **`S3.5`** | **Stage 1–3 全景对齐总验收与交互式总览看板** | 待推进 | `docs/stage3/stage3_final_summary.md` |
+| **`S3.5`** | **Stage 1–3 全景对齐总验收与交互式总览看板** | **已完成** | [build_s3_5_final_overview.py](../../src/stage3/build_s3_5_final_overview.py)、[stage3_final_summary.md](./stage3_final_summary.md)、`outputs/stage3/s3_5_panoramic_*` |
 
 ---
 
