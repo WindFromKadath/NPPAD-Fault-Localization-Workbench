@@ -8,6 +8,8 @@
 
 Stage 1 数据冻结、防泄漏审计与同口径对比实验已完成；同时已建立 18 物理区域节点 + 96 运行变量的双形态基础物理图谱与交互式可视化工具（`src/stage1/` 与 `src/graph/`）。[Stage 1 任务设计与验收](docs/stage1/README.md) · [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
 
+Stage 2 初步设计已整理，按五步消融评估多场景的早期故障源区域定位。[Stage 2 初步设计](docs/stage2/README.md)
+
 ## 基础环境
 
 使用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 同步锁定环境。
