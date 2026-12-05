@@ -3,8 +3,8 @@
 > **记录日期**：2026-12-05  
 > **协议版本**：`stage3.0-v1.0` / 70 维零泄漏普通仪表空间（全部数据驱动图严格仅在 `train_533` 上学习，零 `dev/test` 泄漏）  
 > **关联代码与产物**：
-> - 实现脚本：[src/stage3/run_s3_2_data_driven_graph.py](../../src/stage3/run_s3_2_data_driven_graph.py)
-> - 预测与报告产物：`outputs/stage3/predictions/s3_2/{dd_granger,dd_lag1,dd_onset,hybrid_corr0,hybrid_cooc}/test_178.csv`、`outputs/stage3/s3_2_results.json`、`outputs/stage3/s3_2_graph_source_report.md`
+> - 实现脚本：[src/stage3/run_s3_2_data_driven_graph.py](../../src/stage3/run_s3_2_data_driven_graph.py)、[src/stage3/build_s3_2_graph_viz.py](../../src/stage3/build_s3_2_graph_viz.py)
+> - 预测与报告产物：`outputs/stage3/predictions/s3_2/{dd_granger,dd_lag1,dd_onset,hybrid_corr0,hybrid_cooc}/test_178.csv`、`outputs/stage3/s3_2_results.json`、`outputs/stage3/s3_2_graph_source_report.md`、`outputs/stage3/s3_2_graph_comparison_viz.html`（交互式 70 维边对照可视化看板）
 
 ---
 
