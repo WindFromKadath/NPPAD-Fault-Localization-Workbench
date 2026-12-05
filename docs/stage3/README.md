@@ -25,7 +25,7 @@
 | **`S3.0`** | **96 → 70 变量点构造、70 维物理图与双口径变量真值冻结** | **已完成** | [s3_config.py](../../src/stage3/s3_config.py)、[freeze_s3.py](../../src/stage3/freeze_s3.py)、[s3_0_var96_to_var70_construction.md](./s3_0_var96_to_var70_construction.md)、`data/processed/stage3/*` |
 | **`S3.1`** | **70 维变量级五步消融 & 首批多于 1 个变量裁决图** | **已完成** | [run_s3_1_var70_ablation.py](../../src/stage3/run_s3_1_var70_ablation.py)、[s3_1_var70_notes.md](./s3_1_var70_notes.md)、`outputs/stage3/s3_1_*` |
 | **`S3.2`** | **数据驱动因果图 vs 已知物理变量图 & 扰动曲线** | **已完成** | [run_s3_2_data_driven_graph.py](../../src/stage3/run_s3_2_data_driven_graph.py)、[s3_2_graph_source_notes.md](./s3_2_graph_source_notes.md)、`outputs/stage3/s3_2_*` |
-| **`S3.3`** | **长事故窗停堆截窗复现 & 特征泄漏反事实审计（`AUDIT-ONLY`）** | 待推进 | `src/stage3/run_s3_3_longwindow_and_leak_audit.py` |
+| **`S3.3`** | **长事故窗停堆截窗复现 & 特征泄漏反事实审计（`AUDIT-ONLY`）** | **已完成** | [run_s3_3_longwindow_and_leak_audit.py](../../src/stage3/run_s3_3_longwindow_and_leak_audit.py)、[s3_3_window_leak_audit.md](./s3_3_window_leak_audit.md)、`outputs/stage3/s3_3_*` |
 | **`S3.4`** | **`LOF / TT` 极端边界修复 & “锁孔效应”传感器遮蔽测试** | 待推进 | `src/stage3/run_s3_4_edge_cases_and_masking.py` |
 | **`S3.5`** | **Stage 1–3 全景对齐总验收与交互式总览看板** | 待推进 | `docs/stage3/stage3_final_summary.md` |
 
