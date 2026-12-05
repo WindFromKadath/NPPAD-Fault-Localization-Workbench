@@ -275,6 +275,58 @@ def rank_regions_conservative(
     }
 
 
+def rank_regions_lexicographic_conservative(
+    primary_rank_key: dict[str, int],
+    secondary_scores: dict[str, float],
+    regions_order: list[str],
+    true_region: str,
+    tie_tol: float = 1e-12,
+) -> dict[str, object]:
+    """Rank regions lexicographically by ascending `primary_rank_key` (e.g. onset step index,
+    smaller is earlier/better), then descending `secondary_scores` (larger is stronger),
+    with conservative (pessimistic) rank on ties.
+    """
+    sorted_regs = sorted(
+        regions_order,
+        key=lambda r: (primary_rank_key[r], -secondary_scores[r], regions_order.index(r)),
+    )
+    tk = primary_rank_key[true_region]
+    ts = secondary_scores[true_region]
+
+    n_strictly_better = sum(
+        1
+        for r in regions_order
+        if (primary_rank_key[r] < tk)
+        or (primary_rank_key[r] == tk and secondary_scores[r] > ts + tie_tol)
+    )
+    n_tied_with_true = sum(
+        1
+        for r in regions_order
+        if primary_rank_key[r] == tk and abs(secondary_scores[r] - ts) <= tie_tol
+    )
+    pessimistic_rank = n_strictly_better + n_tied_with_true
+    is_top1_tie = (
+        len(sorted_regs) >= 2
+        and primary_rank_key[sorted_regs[0]] == primary_rank_key[sorted_regs[1]]
+        and abs(secondary_scores[sorted_regs[0]] - secondary_scores[sorted_regs[1]]) <= tie_tol
+    )
+    is_true_tied = n_tied_with_true > 1
+
+    return {
+        "ranked_regions": sorted_regs,
+        "top1_region": sorted_regs[0],
+        "top3_regions": sorted_regs[:3],
+        "top1_score": secondary_scores[sorted_regs[0]],
+        "true_score": ts,
+        "true_rank": pessimistic_rank,
+        "hit_at_1": pessimistic_rank <= 1,
+        "hit_at_3": pessimistic_rank <= 3,
+        "reciprocal_rank": 1.0 / pessimistic_rank,
+        "is_top1_tie": is_top1_tie,
+        "is_true_tied": is_true_tied,
+    }
+
+
 def compute_ranking_metrics(preds: list[dict[str, object]]) -> dict[str, object]:
     """Compute Hit@1 (AC@1), Hit@3 (AC@3), Hit@5 (AC@5), Avg@5, and MRR."""
     n = len(preds)
@@ -483,7 +535,11 @@ def cluster_bootstrap_ci(
     }
 
 
-def save_and_verify_predictions(path: Path, preds: list[dict[str, object]]) -> dict[str, object]:
+def save_and_verify_predictions(
+    path: Path,
+    preds: list[dict[str, object]],
+    extra_fields: list[str] | None = None,
+) -> dict[str, object]:
     """Persist per-trajectory predictions to CSV, reload, and verify exact metric recomputation."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
@@ -508,6 +564,10 @@ def save_and_verify_predictions(path: Path, preds: list[dict[str, object]]) -> d
         "true_evidence_channel",
         "e4_scram_status",
     ]
+    if extra_fields:
+        for ef in extra_fields:
+            if ef not in fieldnames:
+                fieldnames.append(ef)
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
