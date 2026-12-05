@@ -8,6 +8,7 @@ This repository plans a reproducible evaluation of fault-source localization on 
 | --- | --- |
 | Stage 1 task definition, controls and acceptance criteria | [Stage 1 design](docs/stage1/README.md) |
 | Stage 2 preliminary design for five ordered ablations | [Stage 2 design (Chinese)](docs/stage2/README.md) |
+| Stage 3 variable-level & data-driven alignment (`S3.0 -> S3.5`) | [Stage 3 design (Chinese)](docs/stage3/README.md) |
 | Stage 1 freezing, evaluation & bootstrap pipeline | [Stage 1 scripts](src/stage1/run_stage1.py) |
 | 18-region & 96-variable physical graph builders & explorer | [Graph builders](src/graph/build_full_plant_graph.py) |
 | Dataset provenance, source alignment and local paths | [Data guide](data/README.md) |
