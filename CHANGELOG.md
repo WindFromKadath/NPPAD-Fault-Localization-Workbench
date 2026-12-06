@@ -1,5 +1,11 @@
 # 修改日志
 
+## 2026-12-06 — Stage 5 工程收尾、川大对照图与文献对齐归档
+
+- 归档全量对比柱状图 [stage5-sichuan-full-replay.png](docs/stage5/figures/stage5-sichuan-full-replay.png) 与 [Stage 5 川大对齐量表](docs/stage5/sichuan-scorecard.md)，统一核心方法全称（基于最小工艺骨架与事故接口假设的长窗稳筛定向图、被动安全壳边界质量与能量守恒排他规则）。
+- 完成 [参考论文对齐与 DecompRCA 拆解](docs/stage5/literature-alignment.md)，将 993 条静态全量结果拆分为真值入首批覆盖（869/993）、长窗图候选内重排（780/869）与安全壳入口排他规则补候选（+100），并并列报告首次报警与独立变功率结果。
+- 同步双语顶层入口 README 与 Stage 5 版本锚点，通过全部 Stage 5 单元测试后将 Stage 5 分支合并至 `main` 并打收尾版本标签。
+
 ## 2026-12-06 — Stage 5 静态全量复测
 
 - 冻结四个实验臂，回放 12 类共 993 条。A7＋R4 的严格 Hit@1 为 880/993，首次报警及时且命中为 719/993。川大共有 11 类子集的严格 Hit@1 为 793/892。历史测试轨迹逐例结果仍可复现。[全量报告](docs/stage5/full-replay.md)

@@ -6,11 +6,11 @@
 
 ## 当前阶段
 
-Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 `E1–E5.1`，`test_178 Hit@1 = 0.9775`）、Stage 3（70 维零泄漏变量级全量对齐 `S3.0–S3.5`，`V-E5-LagCap = 0.9775`）与 **Stage 4（全量 86 维零泄漏在线空间 + 最小工艺先验自举建图与川大外部对齐 `S4.0–S4.4`，60 s 学成图 `0.6067 / Hit@3 0.9663`，600 s 学成图 `0.8820`，86 维晚期节点 `0/178` 劫持）均已完成并通过校验**。
+Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 `E1–E5.1`，`test_178 Hit@1 = 0.9775`）、Stage 3（70 维零泄漏变量级全量对齐 `S3.0–S3.5`，`V-E5-LagCap = 0.9775`）、Stage 4（全量 86 维零泄漏在线空间 + 最小工艺先验自举建图 `S4.0–S4.4` 与 FLB 零泄漏番外篇修复）与 **Stage 5（12 类 993 条静态全量复测、在线首次报警回放、独立变功率泛化验收、川大对齐量表及参考论文逐组件映射）均已完成并归档**。静态全量回放 `A7_600s + R4` 严格 Hit@1 为 **88.62%（880/993）**、川大共有 11 类 **88.90%（793/892）**、测试集共有 9 类 **89.89%（160/178）**、首次报警端到端 **72.41%（719/993）**；独立变功率端到端首报 `0/8` 与 `R4` 后期误触发反例已如实留档。
 
 - [Stage 1 任务设计与验收](docs/stage1/README.md) · [Stage 2 五步消融文档](docs/stage2/README.md) · [Stage 3 路线总览](docs/stage3/README.md) · [Stage 1–3 全景总验收](docs/stage3/stage3_final_summary.md)
-- [**Stage 5 独立工况评测**](docs/stage5/README.md) · [12 类完整复测与收尾](docs/stage5/closeout.md)
-- [**Stage 4 路线与总验收报告（S4.0–S4.4）**](docs/stage4/stage4_final_summary.md) · [与川大汇报逐项对齐核查](docs/stage4/sichuan-alignment.md)
+- [**Stage 4 路线与总验收报告（S4.0–S4.4）**](docs/stage4/stage4_final_summary.md) · [FLB 零泄漏修复番外篇](docs/stage4/extra_flb_10class_repair.md) · [Stage 4 川大核查](docs/stage4/sichuan-alignment.md)
+- [**Stage 5 独立工况与全量收尾**](docs/stage5/README.md) · [12 类完整复测与收尾](docs/stage5/closeout.md) · [993 条全量复测](docs/stage5/full-replay.md) · [川大对齐量表](docs/stage5/sichuan-scorecard.md) · [参考论文对齐](docs/stage5/literature-alignment.md) · [独立变功率结果](docs/stage5/results.md)
 - [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
 
 ## 基础环境
