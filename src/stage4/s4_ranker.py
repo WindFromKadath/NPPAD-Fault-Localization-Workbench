@@ -44,12 +44,19 @@ LAG_CAP_STEPS = 5
 
 def load_stage4_scales_and_truth() -> tuple[list[str], list[str], dict[str, dict[str, float]], dict[str, dict[str, object]]]:
     baseline = json.loads((STAGE4_PROCESSED_DIR / "train533_baseline_var86.json").read_text(encoding="utf-8"))
+    s2_scales = json.loads((STAGE2_PROCESSED_DIR / "channel_scales_stage2_v1.json").read_text(encoding="utf-8"))["channels"]
     var86 = list(baseline["variables"].keys())
     var70 = list(baseline["active_70_vars"])
-    scales = {
-        v: {"div": float(m["loop_scale_divisor"]), "floor": float(m["frozen_scale_floor"])}
-        for v, m in baseline["variables"].items()
-    }
+    scales: dict[str, dict[str, float]] = {}
+    for v, m in baseline["variables"].items():
+        # Match Stage 2/3 frozen scale floor bit-for-bit on all active_70 channels
+        if v in s2_scales and s2_scales[v].get("allowed_in_stage2"):
+            scales[v] = {
+                "div": float(s2_scales[v]["loop_scale_divisor"]),
+                "floor": float(s2_scales[v]["frozen_scale_floor"]),
+            }
+        else:
+            scales[v] = {"div": float(m["loop_scale_divisor"]), "floor": float(m["frozen_scale_floor"])}
     truth = json.loads((STAGE3_PROCESSED_DIR / "var70_root_truth_v1.json").read_text(encoding="utf-8"))["classes"]
     return var86, var70, scales, truth
 
@@ -89,7 +96,8 @@ def preextract_window_cache(
         with csv_path.open("r", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
 
-        pre_rows = [r for r in rows if 0.0 <= float(r["TIME"]) <= anchor - 10.0 + 1e-6]
+        # Exact Stage 2/3 pre-fault steady reference window [10.0, 100.0] s (excludes t=0.0 s init tick)
+        pre_rows = [r for r in rows if 10.0 - 1e-6 <= float(r["TIME"]) <= anchor - 10.0 + 1e-6]
         post_rows = [r for r in rows if float(r["TIME"]) >= anchor - 1e-6][:n_points]
 
         z_abs: dict[str, list[float]] = {}
@@ -210,33 +218,26 @@ def rank_with_ve5_lagcap(
                         nxt[v] = cur[v]
                 cur = nxt
 
-        # Signed R2 pressurizer adjuster transfer (identical to S3.1/S3.3/S3.4)
-        if use_priors and anom:
-            k0 = min(pk[v] for v in anom)
-            batch0 = [v for v in anom if pk[v] == k0]
-            if batch0:
-                lead = max(batch0, key=lambda v: (cur[v], -idx_map[v]))
-                if lead in MFM_ADJUSTER_PROCESS_VARS and ("VOL" in anom or "VOID" in anom):
-                    vol_k = pk.get("VOL", NO_BREACH_STEP)
-                    void_k = pk.get("VOID", NO_BREACH_STEP)
-                    lvpz_k = pk.get("LVPZ", NO_BREACH_STEP)
-                    p_k = pk.get("P", NO_BREACH_STEP)
-                    vol_s = z_sgn["VOL"][vol_k] if vol_k < len(z_sgn["VOL"]) else 0.0
-                    void_s = z_sgn["VOID"][void_k] if void_k < len(z_sgn["VOID"]) else 0.0
-                    lvpz_s = z_sgn["LVPZ"][lvpz_k] if lvpz_k < len(z_sgn["LVPZ"]) else 0.0
-                    p_s = z_sgn["P"][p_k] if p_k < len(z_sgn["P"]) else 0.0
-                    inv_loss = (vol_s <= -tau) or (void_s >= tau)
-                    przr_drop = (lvpz_s <= -tau) or (p_s <= -tau)
-                    inv_gain = (vol_s >= tau)
-                    przr_rise = (lvpz_s >= tau) or (p_s >= tau)
-                    if (inv_loss and przr_drop) or (inv_gain and przr_rise):
-                        target_rcs = "VOL" if ("VOL" in anom and pk["VOL"] <= pk.get("VOID", NO_BREACH_STEP)) else "VOID"
-                        if target_rcs in cur:
-                            transfer = 0.8 * cur[lead]
-                            cur[target_rcs] += transfer
-                            cur[lead] *= 0.2
-                            if pk[target_rcs] > pk[lead]:
-                                pk[target_rcs] = pk[lead]
+        # Signed R2 pressurizer adjuster transfer (bit-for-bit identical to S3.1/S3.3/S3.4)
+        if use_priors and ("VOL" in anom):
+            k_min = min(pk.values())
+            fb_now = [v for v in vars_list if pk[v] == k_min]
+            top1_pre = max(fb_now, key=lambda v: (cur[v], -idx_map[v]))
+            if top1_pre in {"LVPZ", "P"} and pk["VOL"] <= pk[top1_pre]:
+                k_vol, k_adj = pk["VOL"], pk[top1_pre]
+                vol_s = z_sgn["VOL"][k_vol] if k_vol < len(z_sgn["VOL"]) else 0.0
+                void_s = z_sgn["VOID"][k_vol] if ("VOID" in z_sgn and k_vol < len(z_sgn["VOID"])) else 0.0
+                lvpz_s = z_sgn["LVPZ"][k_adj] if ("LVPZ" in z_sgn and k_adj < len(z_sgn["LVPZ"])) else 0.0
+                p_s = z_sgn["P"][k_adj] if ("P" in z_sgn and k_adj < len(z_sgn["P"])) else 0.0
+                signed_loss = (vol_s <= -tau or void_s >= tau) and (lvpz_s <= -tau or p_s <= -tau)
+                signed_gain = (vol_s >= tau) and (lvpz_s >= tau or p_s >= tau)
+                if signed_loss or signed_gain:
+                    xfer = 0.8 * cur[top1_pre]
+                    cur["VOL"] += xfer
+                    cur[top1_pre] -= xfer
+                    other = "P" if top1_pre == "LVPZ" else "LVPZ"
+                    if other in anom and pk[other] == k_min:
+                        cur[other] *= 0.2
 
         # Conservative tie-aware ranking (exact match with S3.1)
         def best_rank_of(targets: set[str]) -> int:
