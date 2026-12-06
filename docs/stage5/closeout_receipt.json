@@ -1,0 +1,80 @@
+{
+  "protocol": "s5-static-closeout-v1",
+  "source_commit": "00b9c0f",
+  "stage5_protocol_sha256_lf": "7403f77f19852ea3ee00b57765644f79eadf649d648f16a75558343f3b0d291a",
+  "closeout_runner_sha256_lf": "136e83917720abfd1332e845f55e5a0d9613602710cd4476d4b61b5860be7db0",
+  "static_test_trajectories": 198,
+  "static_singletons": 2,
+  "archived_predictions_verified": {
+    "no_graph": 198,
+    "a7_600s": 198,
+    "a7_600s_r4": 198
+  },
+  "static_main_totals": {
+    "no_graph": {
+      "offline_strict_hit1": 76,
+      "offline_strict_hit3": 96,
+      "offline_set_hit1": 76,
+      "offline_region_hit1": 76,
+      "online_timely_hit1": 76
+    },
+    "no_graph_r4": {
+      "offline_strict_hit1": 96,
+      "offline_strict_hit3": 116,
+      "offline_set_hit1": 96,
+      "offline_region_hit1": 96,
+      "online_timely_hit1": 96
+    },
+    "a7_600s": {
+      "offline_strict_hit1": 157,
+      "offline_strict_hit3": 172,
+      "offline_set_hit1": 157,
+      "offline_region_hit1": 157,
+      "online_timely_hit1": 126
+    },
+    "a7_600s_r4": {
+      "offline_strict_hit1": 177,
+      "offline_strict_hit3": 192,
+      "offline_set_hit1": 177,
+      "offline_region_hit1": 177,
+      "online_timely_hit1": 146
+    }
+  },
+  "static_online_r4_non_flb": {
+    "no_graph_r4": {
+      "non_flb_trajectories": 180,
+      "rankable_windows": 3784,
+      "triggered_windows": 123,
+      "triggered_trajectories": 44,
+      "triggered_trajectories_per_class": {
+        "LOCA": 14,
+        "LOCAC": 18,
+        "SLBIC": 12
+      },
+      "first_alarm_triggers": 0,
+      "first_trigger_offset_s": 99.5,
+      "last_trigger_offset_s": 4339.5
+    },
+    "a7_600s_r4": {
+      "non_flb_trajectories": 180,
+      "rankable_windows": 3784,
+      "triggered_windows": 110,
+      "triggered_trajectories": 40,
+      "triggered_trajectories_per_class": {
+        "LOCA": 11,
+        "LOCAC": 16,
+        "SLBIC": 13
+      },
+      "first_alarm_triggers": 0,
+      "first_trigger_offset_s": 99.5,
+      "last_trigger_offset_s": 4339.5
+    }
+  },
+  "static_outputs_sha256_lf": {
+    "static_case_evidence.csv": "de1f8a5cdf2ead7997c99fe585a39290fea726f8343c9c92825e90b9b0e9337c",
+    "static_online_replay.json": "350ce8c2e89f5f43419bdf7f3c4ecdce0213361e09c988319b4f53d79df9a8f4",
+    "closeout_summary.json": "75e1000b0eb929f3d110dabaadd853e2f30c0bfd7a1ee52bc59f32407b682d84"
+  },
+  "dynamic_replay_sha256_lf": "6eb9aac0bea70456aecd67151bbc17f27594f72e03149a8cf2df5cc97f764fbc",
+  "independent_flb_positive_trajectories": 0
+}

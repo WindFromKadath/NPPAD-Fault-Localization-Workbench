@@ -10,7 +10,7 @@ This repository plans a reproducible evaluation of fault-source localization on 
 | Stage 2 completed five-step region-level ablation (`E1–E5.1`, 18 regions) | [Stage 2 design (Chinese)](docs/stage2/README.md) |
 | Stage 3 completed variable-level & data-driven alignment (`S3.0–S3.5`, 70 vars) | [Stage 3 overview (Chinese)](docs/stage3/README.md) · [Final Summary](docs/stage3/stage3_final_summary.md) |
 | Stage 4 completed minimal-prior graph learning (`S4.0–S4.4`, full 86-var online pool) | [Stage 4 overview (Chinese)](docs/stage4/README.md) · [Final Summary](docs/stage4/stage4_final_summary.md) · [External Alignment](docs/stage4/sichuan-alignment.md) |
-| Stage 5 variable-power transfer and FLB counterexample | [Protocol](docs/stage5/README.md) · [Results](docs/stage5/results.md) |
+| Stage 5 variable-power transfer and FLB counterexample | [Protocol](docs/stage5/README.md) · [12-class closeout](docs/stage5/closeout.md) |
 | Stage 1–4 reproducible execution pipelines | [Stage 1](src/stage1/run_stage1.py) · [Stage 2 (`E5.1`)](src/stage2/run_e5_1.py) · [Stage 3 (`S3.5`)](src/stage3/build_s3_5_final_overview.py) · [Stage 4 (`S4.4`)](src/stage4/run_s4_4_error_and_alignment_audit.py) |
 | 18-region & 96-variable physical graph builders & explorer | [Graph builders](src/graph/build_full_plant_graph.py) |
 | Dataset provenance, source alignment and local paths | [Data guide](data/README.md) |

@@ -1,8 +1,8 @@
-# Stage 5 独立工况泛化与 FLB 验证
+# Stage 5 完整复测与独立工况泛化
 
 Stage 5 延续 Stage 4 的测点级定位。冻结的组件包括 86 通道白名单、已有尺度下限、V-E5-LagCap、153 边 A7 长窗图、R4 规则及严格单变量真值定义。冻结版本和输入摘要见 [protocol.json](../../src/stage5/protocol.json)。
 
-[查看运行结果与验收](results.md)。
+[12 类完整复测与收尾报告](closeout.md) · [独立变功率结果](results.md)。
 
 ## S5.0 队列与隔离
 
@@ -30,6 +30,7 @@ Stage 5 延续 Stage 4 的测点级定位。冻结的组件包括 86 通道白�
 pwsh -NoProfile -File src/stage5/export_variable_power.ps1 -OutputDir data/processed/stage5/variable-power
 uv run --locked python -B src/stage5/run_generalization.py --study variable-power --manifest data/processed/stage5/variable-power/manifest.csv --source-root data/raw/NPPAD/Variable_Power_Data --out outputs/stage5/variable-power
 uv run --locked python -B src/stage5/analyze_generalization.py --manifest data/processed/stage5/variable-power/manifest.csv --result outputs/stage5/variable-power/generalization_results.json
+uv run --locked python -B src/stage5/run_stage5_closeout.py
 uv run --locked python -B -m unittest discover -s src/stage5 -p "test_*.py"
 ~~~~
 
