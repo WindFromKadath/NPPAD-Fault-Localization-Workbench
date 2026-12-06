@@ -1,0 +1,240 @@
+{
+  "study": "variable-power",
+  "manifest_sha256": "ebf46771a45fbb700756eda3bcbc9b72b4013be2755a42aa8ac1490acbae867d",
+  "pipeline_sha256": "af440162da8a6c866432d9166045d01e0896ba240fed47d346d7719480520caa",
+  "static_manifest_rows_checked": 1217,
+  "input_integrity": [
+    {
+      "trace_id": "NORM_80_to_100",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "c63bd88c3593e2d06844874def3b671816220d5f2aeded5fe4dbb6dcdc174730",
+      "csv_sha256": "9d734203d257ae96871d85e7285e8888f1aff84703637e3d6e8dcf360e629e8a",
+      "signature": "3971df53a9ea913cdddcb81c7bd7fd65923551873d34bd6af34e796d5b6aefd7",
+      "samples": 228
+    },
+    {
+      "trace_id": "NORM_100_to_80",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "bd457b93dd5af07d767901723dcfbef6a46d5fabab8538c6c850fd5f41eaeb0b",
+      "csv_sha256": "f656472c74239b45e6eba352b32022593adb5c46b5d4a0ee363a82b5f777d4cd",
+      "signature": "4de717acecfd9e46230565bd8aeab79f97c3361203089726aef555a68319d956",
+      "samples": 375
+    },
+    {
+      "trace_id": "NORM_70_to_90",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "9bcd09e1e4191741538a18f3f28acdfc7682e9b2dcd8d66ed891477c6fef29aa",
+      "csv_sha256": "0312966ba58bf097a806dfa20b98feaef50a9e3a3b0ce83ccf0827216abc134a",
+      "signature": "228c1bcab342f6b103caab683ad15dee9ccc22f7a0b1b35306881eef7a1e8876",
+      "samples": 258
+    },
+    {
+      "trace_id": "NORM_90_to_70",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "f0c37dc9c55438d960492a56c5c31d89550b915c9a99adba265ace7822c1485c",
+      "csv_sha256": "90847f63a921358d382646fca278dc735f913ff3b38e279aef0caf47690de484",
+      "signature": "ffc318b71e5b4babd7400b769208414e19e6cff1a14cfa1a1a4cb054d0dd4098",
+      "samples": 287
+    },
+    {
+      "trace_id": "LOCA_80_to_100",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "d9187380e608354dd1442bfcfee5bcb37fe1db429a0f7498e87ed51f8ed29b73",
+      "csv_sha256": "3f8f9fe9ff8b5e63cae398f5ee162c1a1eb4c55e77f6b6c1813d119b40260033",
+      "signature": "5d6f1f9e033f6f9788db478eeb4b415a3b3599f9248a98fdc79b6c1e8a314632",
+      "samples": 279
+    },
+    {
+      "trace_id": "RW_80_to_100",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "ab92f5d1f252a0f32ab4cd935fca9790182387edabb73732f09febd764fcd6a0",
+      "csv_sha256": "d95ef9b92a88c7e92ea13b5f7494bf006c40b85551b19f5b3fd648a7bf434a16",
+      "signature": "b9fbd4ba48252049e6951c985da3ee53c87a15a9b13bc15babc3f077d69f22f6",
+      "samples": 275
+    },
+    {
+      "trace_id": "SGATR_80_to_100",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "e8bfbf817e913a5ec3ed1c00791a183a1b85912126196432b448cf261fe42999",
+      "csv_sha256": "ac7015575dc90311cad48af51bad759662adaeda1f21b4d7ded97addb0791a66",
+      "signature": "2e422a99454b4cc971451a98627da958ad3eb5c63078d9b24d1fdfe1a069724a",
+      "samples": 269
+    },
+    {
+      "trace_id": "SGBTR_80_to_100",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "0366f63f0023ba5c53264405c579349cd55f0a66a2d8309e07c19eee21cf22be",
+      "csv_sha256": "2c1119f913ce49b4e20049087cf6b37206db84ec7306d216d75b1fb8c338089b",
+      "signature": "b7285bca9e57d44ad691c3245c6600f3df54be5a8a9af64893c8b1595feabfc4",
+      "samples": 265
+    },
+    {
+      "trace_id": "LOCA_100_to_80",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "627070f835ff3c7f39dffe42177f5083f025788a6397bccf7e5670988581c4be",
+      "csv_sha256": "59429909bc7b6c5a1f3cedb9bf63a125d2265a988731524caa467a63043138dd",
+      "signature": "cace620312b7bf731321c5f40a39303ea12518bd55c44ebaf0f31a50e027775a",
+      "samples": 382
+    },
+    {
+      "trace_id": "RW_100_to_80",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "3ad4be18ee5132a9cbf13b36ad5e72f06d3486144c54ff3d458e08c82409e4c3",
+      "csv_sha256": "df9575daac0fe241082a8583c05e793bcb23f80dd8c46f77d2bdc540cc90cf93",
+      "signature": "ab73a0fd2da958428fa666ff1625bb01390d47719a2fc2a96c268c649903881c",
+      "samples": 384
+    },
+    {
+      "trace_id": "SGATR_100_to_80",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "2bc6be6a0a286193e00675619ca45b20a82a13008ee6a60d20ca3b11b9f27bb2",
+      "csv_sha256": "4ae25d645d39f9a77de177686758254d6e43ddb5ddeb2eb02aafd0968473515d",
+      "signature": "b6720024e000d6170bf69558c347fc7a155504e71dffc91779bb9c367da04641",
+      "samples": 403
+    },
+    {
+      "trace_id": "SGBTR_100_to_80",
+      "source_ref": "https://github.com/thu-inet/NuclearPowerPlantAccidentData/tree/a8d54ed0ed2c037bd39938d51f46c8f0df94b002/Variable_Power_Data",
+      "source_sha256": "fc90e72373a196bab68bba0897fffbaa86274dcc48d003bddd2a9c1fdd459e64",
+      "csv_sha256": "4270879adb650c75b17ca89dd3fb8ab0a6682ccd499ce76900dc38f554aba560",
+      "signature": "1828c256bb7375e48bfeef74834a747c57e6dddf904b65a2edf7b3747e82e3c0",
+      "samples": 403
+    }
+  ],
+  "summary": {
+    "class_counts": {
+      "LOCA": 2,
+      "NORMAL": 4,
+      "RW": 2,
+      "SGATR": 2,
+      "SGBTR": 2
+    },
+    "groups": [
+      "100_to_80",
+      "70_to_90",
+      "80_to_100",
+      "90_to_70"
+    ],
+    "detection": {
+      "accident_traces": 8,
+      "normal_traces": 4,
+      "normal_with_alarm": 4,
+      "normal_alarm_count": 38,
+      "normal_monitorable_hours": 3.0694,
+      "faults_with_early_first_alarm": 8,
+      "faults_with_any_post_onset_alarm": 8,
+      "faults_with_timely_first_alarm": 0
+    },
+    "modes": {
+      "first_alarm": {
+        "no_graph": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 0,
+          "hit3": 0,
+          "timely_detect_and_hit1": 0,
+          "faults_with_frozen_truth": 8
+        },
+        "no_graph_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 0,
+          "hit3": 0,
+          "timely_detect_and_hit1": 0,
+          "faults_with_frozen_truth": 8
+        },
+        "a7_600s": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 0,
+          "hit3": 0,
+          "timely_detect_and_hit1": 0,
+          "faults_with_frozen_truth": 8
+        },
+        "a7_600s_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 0,
+          "hit3": 0,
+          "timely_detect_and_hit1": 0,
+          "faults_with_frozen_truth": 8
+        }
+      },
+      "first_post_onset_alarm": {
+        "no_graph": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "no_graph_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "a7_600s": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "a7_600s_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        }
+      },
+      "known_onset": {
+        "no_graph": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "no_graph_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "a7_600s": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        },
+        "a7_600s_r4": {
+          "ranked": 8,
+          "scored": 8,
+          "hit1": 1,
+          "hit3": 1
+        }
+      }
+    },
+    "independent_flb_positive_status": "no_positive_trajectories",
+    "r4": {
+      "no_graph_r4": {
+        "non_flb_traces": 12,
+        "non_flb_with_rankable_alarm": 12,
+        "non_flb_traces_triggered": 1,
+        "non_flb_alarm_windows_ranked": 174,
+        "non_flb_alarm_windows_triggered": 1,
+        "flb_traces": 0,
+        "flb_timely_detect_and_hit1": 0
+      },
+      "a7_600s_r4": {
+        "non_flb_traces": 12,
+        "non_flb_with_rankable_alarm": 12,
+        "non_flb_traces_triggered": 1,
+        "non_flb_alarm_windows_ranked": 174,
+        "non_flb_alarm_windows_triggered": 1,
+        "flb_traces": 0,
+        "flb_timely_detect_and_hit1": 0
+      }
+    }
+  },
+  "protocol_id": "s5-frozen-transfer-v1",
+  "result_sha256_lf": "6eb9aac0bea70456aecd67151bbc17f27594f72e03149a8cf2df5cc97f764fbc"
+}

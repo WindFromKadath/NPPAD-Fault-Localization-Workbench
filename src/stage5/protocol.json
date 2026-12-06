@@ -1,0 +1,24 @@
+{
+  "protocol": "s5-frozen-transfer-v1",
+  "workbench_commit": "cfbf9ba772ff7ec6f2c58b8b65b844c489df20d4",
+  "upstream_commit": "a8d54ed0ed2c037bd39938d51f46c8f0df94b002",
+  "sample_period_s": 10,
+  "history_points": 10,
+  "alarm_consecutive": 2,
+  "sigma_threshold": 3,
+  "alarm_deadline_s": 60,
+  "rank_window_points": 6,
+  "normalized_sha256": {
+    "src/stage4/s4_ranker.py": "f2828810fd380315b8b777d7ebec55a3888fa0227a82fd2d8fb01feecad7fb2c",
+    "src/stage4/run_extra_flb_10class.py": "fc6d3d147004cdcae14336e0bea1f86c158ec7171b60bc58e2dd0f1b7cdf7284",
+    "src/stage4/s4_config.py": "d116ac80dd466e1e0a59d0423e2eef466e25926351de11c45f0ea545c48734c6",
+    "src/stage3/s3_config.py": "d2b3df4a9c729edae58cb2494f6efa1c36e24c9f5a9e1658a0a79e5dd0909484",
+    "data/processed/stage2/channel_scales_stage2_v1.json": "b92148aec55ed60e0460124419664f7fa9408df3cd411445e5b986cbbfd16dab",
+    "data/processed/stage2/sample_manifest_stage2.csv": "cd432bb08cd5a8553bf430a36c52130a054e0a61742f5fef355ffe2faba2ca58",
+    "data/processed/stage3/var70_root_truth_v1.json": "0c0206c304ff4e3c574ffbf0f6eebb2b508b0e015a583a9756f1589e65341976",
+    "data/processed/stage4/train533_baseline_var86.json": "039d30d261582e70263952bb69c21781293da90dd4e47451497a47758840f34b",
+    "data/processed/stage4/s4_2_frozen_graphs.json": "97fd7d4826e2b68c5aff557cd7b6537724d81706267c874c30544f65c8c2af7a",
+    "data/raw/NPPAD/Variable_Power_Data/manifest.csv": "2b0c32715f9131d9b508ba7b62fe8679e6ea98d9a514a5b1681273aa15da1900",
+    "data/raw/NPPAD/Variable_Power_Data/file_checksums.csv": "62c4689b7bf4ff0efc9a147534efe9a3b31e2871f518cd92a313f9a148d2c563"
+  }
+}
