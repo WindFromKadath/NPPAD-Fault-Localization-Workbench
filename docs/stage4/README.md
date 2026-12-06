@@ -1,6 +1,6 @@
 # Stage 4 基于最小工艺先验学习故障传播图
 
-日期 2026-12-06 · 状态：推进中（`S4.0` 已完成冻结与零泄漏核对；`S4.1–S4.4` 待运行）。阶段依据为 Stage 3 的已归档结果，Stage 4 的实验指标待运行后填写。 [S4.0 冻结记录](s4_0_skeleton_notes.md) · [S4.0 验收报告](../../outputs/stage4/s4_0_freeze_report.md)
+日期 2026-12-06 · 状态：推进中（`S4.0–S4.1` 已完成；`S4.2–S4.4` 待运行）。阶段依据为 Stage 3 的已归档结果，Stage 4 的实验指标待运行后填写。 [S4.0 冻结记录](s4_0_skeleton_notes.md) · [S4.1 候选图记录](s4_1_candidate_notes.md) · [S4.1 验收报告](../../outputs/stage4/s4_1_candidate_report.md)
 
 ## 1. 研究问题与基准
 
