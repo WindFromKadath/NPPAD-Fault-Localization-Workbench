@@ -1,5 +1,17 @@
 # 修改日志
 
+## 2026-12-06 — Stage 4 最小工艺先验建图与川大外部对齐闭环（`S4.0–S4.4`）
+
+- 完成 **S4.0** 100 项全量测点可观测审计（97 标准 + 3 非均匀 `WPCS/WPMU/WPFW`；剔除 `TIME` 与 10 个破口/事前泄漏 `HLW`/仿真积分列，全盘保留 86 维零泄漏在线池，不按早期方差人工删列）、50 条可溯源区域接口与 7,310 对候选边四层审计表冻结（`src/stage4/s4_config.py`、`freeze_s4_skeleton.py`）。
+- 完成 **S4.1** 仅用 `train_533` 的 86 维全量空间 `60 s` 短窗与 `600 s` 长窗候选边证据构建，验证短窗下 86 维与 70 维严格 100% 等价、长窗下 `LVCR` 自然觉醒且偶发严重事故量被统一组数门槛自然滤除（`src/stage4/build_s4_1_candidates.py`）。
+- 完成 **S4.2** 同源组整组自举（`B=200`）、双轨审慎定向、三级拓扑剪切（`P0/P1/P2`）在 `dev_180` 冻结及同量纲/倍率值等价匹配独立对照（20 对动态连线），并归档全流程剪切算法实现细则（`src/stage4/s4_ranker.py`、`run_s4_2_stability_orientation.py`、`docs/stage4/s4_2_stability_and_pruning_spec.md`）。
+- 完成 **S4.3–S4.4** 固定 `V-E5-LagCap` 在 `test_178`（86 维 + 70 维一致 + 600 s 长窗）的配对消融、双随机图照妖镜（5 seeds）、按同源组 10,000 次 Bootstrap 正式判定、逐例翻转审计、主源盲蔽对照、3 个单列边界专项（`FLB/LOF/TT`）与双方共有 8 类（`test_158`）外部对齐总验收（`src/stage4/run_s4_3_paired_ablation.py`、`run_s4_4_error_and_alignment_audit.py`、`docs/stage4/stage4_final_summary.md`、`docs/stage4/sichuan-alignment.md`）。
+
+## 2026-12-05 — Stage 2 五步区域消融与 Stage 3 70 维变量级全景对齐（`E1–E5.1`、`S3.0–S3.5`）
+
+- 完成 **Stage 2 (`E1/E1.1 → E5/E5.1`)** 18 物理区域级五步有序消融与对标文献验证（CIRCA / DecompRCA / CCPG / MFM / Li et al. 2025），`E5.1` 在 `test_178` 达 `Hit@1 = 0.9775`、`indep_136 = 1.0000`、`Rerank@1 = 1.0000`、`Sensor_Only_59ch = 0.7640`（`src/stage2/`、`docs/stage2/`）。
+- 完成 **Stage 3 (`S3.0–S3.5`)** `96 → 70` 零泄漏变量级构造与五步消融（`V-E5 = 0.9775`，双口径一致）、`train_533` 纯数据驱动图对比与 30-seed 扰动曲线（+ 交互式对照可视化）、长窗停堆截窗与 `V-E5-LagCap` 窗口不变性修复、`AUDIT-ONLY` 破口特征泄漏反事实取证、极端边界（`TT_001/LOF_001`）与锁孔盲蔽/工业测量噪声/在线检测延迟压力测试，以及 Stage 1–3 全景对齐总验收与交互式看板（`src/stage3/`、`docs/stage3/stage3_final_summary.md`）。
+
 ## 2026-12-04 — Stage 1 实验交付与 96 粒度基础物理图谱构建
 
 - 完成 Stage 1 数据冻结、防泄漏审计、同口径无图/自环/物理边对比实验与配对自助重采样验证（`src/stage1/`）。
