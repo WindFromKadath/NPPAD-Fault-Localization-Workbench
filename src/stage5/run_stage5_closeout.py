@@ -9,6 +9,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+FULL_SPLIT_COUNTS = {"train": 593, "dev": 200, "test": 198, "singleton": 2}
+
 WORKBENCH = Path(__file__).resolve().parents[2]
 ARCHIVED = {
     "no_graph": "B0_no_graph_no_r4",
@@ -162,11 +164,59 @@ def summarize_r4_non_flb(traces: list[dict]) -> dict:
     return stats
 
 
+def full_cohort_metrics(rows: list[dict]) -> list[dict]:
+    cohorts = {
+        "all12": rows,
+        "shared11": [row for row in rows if row["accident_class"] != "SLBIC"],
+        "main10": [row for row in rows if row["split"] != "singleton"],
+        "shared9": [row for row in rows if row["split"] != "singleton" and row["accident_class"] != "SLBIC"],
+    }
+    result = []
+    for cohort, selection in cohorts.items():
+        groups = defaultdict(list)
+        for row in selection:
+            for split, accident_class in (
+                ("all", "ALL"), (row["split"], "ALL"),
+                ("all", row["accident_class"]), (row["split"], row["accident_class"]),
+            ):
+                groups[(split, accident_class, row["arm"])].append(row)
+        for (split, accident_class, arm), group in sorted(groups.items()):
+            n = len(group)
+            # The frozen R4 fallback can approximate deep ranks after promotion.
+            approximate = sum(row["offline_r4"] and row["offline_rank_strict_reported"] > 3 for row in group)
+            result.append({
+                "cohort": cohort, "split": split, "accident_class": accident_class, "arm": arm, "n": n,
+                "strict_hit1": sum(row["offline_strict_hit1"] for row in group),
+                "strict_hit3": sum(row["offline_strict_hit3"] for row in group),
+                "root_set_hit1": sum(row["offline_set_hit1"] for row in group),
+                "source_region_hit1": sum(row["offline_region_hit1"] for row in group),
+                "offline_mrr_strict": None if approximate else round(
+                    math.fsum(1 / row["offline_rank_strict_reported"] for row in group) / n, 6
+                ),
+                "mrr_omitted_approximate_ranks": approximate,
+                "online_timely_hit1": sum(row["first_online_outcome"] == "timely_hit" for row in group),
+            })
+    return result
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workbench", type=Path, default=WORKBENCH)
-    parser.add_argument("--out", type=Path, default=Path("outputs/stage5/closeout"))
+    parser.add_argument("--cohort", choices=("test", "full"), default="test",
+                        help="Replay the archived test subset or all static train/dev/test trajectories.")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    full = args.cohort == "full"
+    default_dir = "closeout-full" if full else "closeout"
+    if args.out is None:
+        args.out = Path("outputs/stage5") / default_dir
     root = args.workbench.resolve()
     for source in ("src/stage4", "src/stage5"):
         sys.path.insert(0, str(root / source))
@@ -194,15 +244,23 @@ def main() -> None:
     raw = root / "data/raw/NPPAD"
     gates = read_json(proc / "stage4/s4_2_frozen_graphs.json")
     edges = [tuple(pair) for pair in gates["frozen_graphs_600s"][GRAPH_KEY]["directed_edges"]]
-    _, _, flb, split_map = build_flb_60_20_20_split()
+    flb_train, flb_dev, flb_test, split_map = build_flb_60_20_20_split()
     if split_map != read_json(proc / "stage4_extra_flb/flb_10class_split_v1.json")["flb_split_map"]:
         raise ValueError("The historical FLB split differs from the frozen manifest")
-    ordinary = load_split_samples("test") + flb
+    cohorts = {"test": load_split_samples("test") + flb_test}
+    if full:
+        cohorts["train"] = load_split_samples("train") + flb_train
+        cohorts["dev"] = load_split_samples("dev") + flb_dev
+    ordinary = [sample for cohort in cohorts.values() for sample in cohort]
     specials = load_special_scenarios()
     singletons = specials["LOF"] + specials["TT"]
+    cohorts["singleton"] = singletons
     samples = ordinary + singletons
-    if len(ordinary) != 198 or len(singletons) != 2 or len({x["trajectory_id"] for x in samples}) != 200:
-        raise ValueError("Expected 198 historical test trajectories and two distinct singletons")
+    by_split = {split: len(cohort) for split, cohort in cohorts.items()}
+    split_by_id = {sample["trajectory_id"]: split for split, cohort in cohorts.items() for sample in cohort}
+    expected = {split: FULL_SPLIT_COUNTS[split] for split in cohorts}
+    if by_split != expected or len(split_by_id) != len(samples):
+        raise ValueError(f"Unexpected trajectory counts or duplicates: {by_split}")
     row_by_id = {r["trajectory_id"]: r for r in read_csv(proc / "stage2/sample_manifest_stage2.csv")}
     cache = preextract_window_cache(ordinary, variables, scales, spec.rank_window_points)
     baseline = read_json(proc / "stage4/train533_baseline_var86.json")["variables"]
@@ -220,7 +278,7 @@ def main() -> None:
         for p, q in zip(offline[arm], blinded, strict=True):
             if any(p[key] != q[key] for key in ("top1_var", "top3_vars", "edges_fired")):
                 raise ValueError(f"Labels changed the ranking of {p['trajectory_id']}")
-    matched = verify_archives(root, offline, len(ordinary))
+    matched = verify_archives(root, offline, by_split["test"])
     special_archive = read_json(root / "outputs/stage4/s4_4_results.json")["special_scenarios_86var"]
     for index, case in enumerate(("LOF", "TT"), start=len(ordinary)):
         for arm, original in (("no_graph", "A0_no_graph"), ("a7_600s", "A7_600s")):
@@ -240,11 +298,13 @@ def main() -> None:
         onset, _, _ = event_times(metadata)
         trace = Trace(trace_id, sample["group_id"], sample["accident_class"], onset, times, values)
         record = evaluate(trace, variables, scales, truths, spec, edges, ranker)
-        online.append(record)
+        scope = {"split": split_by_id[trace_id]} if full else {}
+        online.append({**scope, **record})
         for arm in ARMS:
-            rows.append(evidence(by_id[trace_id], offline[arm][i], arm, truths[trace.fault_code], regions,
-                                 metadata, times, record, R4_MARKER, spec))
-        if (i + 1) % 50 == 0:
+            row = evidence(by_id[trace_id], offline[arm][i], arm, truths[trace.fault_code], regions,
+                           metadata, times, record, R4_MARKER, spec)
+            rows.append({**scope, **row})
+        if (i + 1) % (100 if full else 50) == 0:
             print(f"Static online replay: {i + 1}/{len(samples)}", flush=True)
 
     cohort_counts = {r["accident_class"]: int(r["n_total"])
@@ -252,13 +312,13 @@ def main() -> None:
                      if r["accident_class"] in truths}
     main_rows = [p for p in rows if p["accident_class"] not in ("LOF", "TT")]
     result = {
-        "protocol": "s5-static-closeout-v1",
+        "protocol": "s5-static-full-v1" if full else "s5-static-closeout-v1",
         "evidence_scope": "historical_replay",
         "source_protocol": frozen["protocol"],
         "stage5_frozen_spec_sha256": digest(spec_file.read_bytes().replace(b"\r\n", b"\n")),
         "archive_rows_verified": matched,
         "singleton_archive_verified": ["LOF", "TT"],
-        "historical_test_trajectories": len(ordinary),
+        "historical_test_trajectories": by_split["test"],
         "historical_singleton_trajectories": len(singletons),
         "archived_raw_counts": cohort_counts,
         "main_totals": {
@@ -272,10 +332,13 @@ def main() -> None:
         "online_r4_non_flb": summarize_r4_non_flb(online),
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    with (args.out / "static_case_evidence.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+    if full:
+        metrics = full_cohort_metrics(rows)
+        result["split_counts"] = by_split
+        result["historical_main_trajectories"] = len(ordinary)
+        result["cohort_totals"] = [row for row in metrics if row["accident_class"] == "ALL"]
+        write_csv(args.out / "cohort_metrics.csv", metrics)
+    write_csv(args.out / "static_case_evidence.csv", rows)
     for filename, payload in (("closeout_summary.json", result), ("static_online_replay.json", online)):
         (args.out / filename).write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n",
                                          encoding="utf-8", newline="\n")

@@ -1,6 +1,6 @@
 import unittest
 
-from run_stage5_closeout import aggregate, event_times, first_breach, summarize_r4_non_flb
+from run_stage5_closeout import aggregate, event_times, first_breach, full_cohort_metrics, summarize_r4_non_flb
 
 
 class CloseoutTest(unittest.TestCase):
@@ -39,6 +39,34 @@ class CloseoutTest(unittest.TestCase):
         self.assertEqual((result["rankable_windows"], result["triggered_windows"]), (1, 1))
         self.assertEqual(result["triggered_trajectories_per_class"], {"LOCA": 1})
         self.assertEqual(result["first_trigger_offset_s"], 199.5)
+
+    def test_full_cohort_counts_separate_split_singletons_and_sichuan_classes(self):
+        common = {"arm": "a7", "offline_strict_hit1": True, "offline_strict_hit3": True,
+                  "offline_set_hit1": True, "offline_region_hit1": True, "offline_r4": False,
+                  "offline_rank_strict_reported": 1, "first_online_outcome": "timely_hit"}
+        rows = [
+            {**common, "split": "train", "accident_class": "LOCA"},
+            {**common, "split": "test", "accident_class": "SLBIC"},
+            {**common, "split": "singleton", "accident_class": "TT", "offline_strict_hit1": False,
+             "offline_rank_strict_reported": 4, "first_online_outcome": "late_alarm"},
+        ]
+        totals = {(p["cohort"], p["split"]): p for p in full_cohort_metrics(rows)
+                  if p["accident_class"] == "ALL"}
+        self.assertEqual(totals["all12", "all"]["n"], 3)
+        self.assertEqual(totals["shared11", "all"]["strict_hit1"], 1)
+        self.assertEqual(totals["shared9", "all"]["n"], 1)
+        self.assertEqual(totals["main10", "test"]["online_timely_hit1"], 1)
+        self.assertEqual(totals["shared11", "all"]["offline_mrr_strict"], 0.625)
+
+    def test_mrr_is_omitted_for_an_approximate_r4_deep_rank(self):
+        row = {"arm": "a7_r4", "split": "train", "accident_class": "LOCA",
+               "offline_strict_hit1": False, "offline_strict_hit3": False,
+               "offline_set_hit1": False, "offline_region_hit1": False, "offline_r4": True,
+               "offline_rank_strict_reported": 8, "first_online_outcome": "timely_wrong_root"}
+        group = next(p for p in full_cohort_metrics([row]) if p["cohort"] == "all12")
+        self.assertIsNone(group["offline_mrr_strict"])
+        self.assertEqual(group["mrr_omitted_approximate_ranks"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
