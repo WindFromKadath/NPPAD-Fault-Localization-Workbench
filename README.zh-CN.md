@@ -6,9 +6,10 @@
 
 ## 当前阶段
 
-Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 `E1–E5.1`，`test_178 Hit@1 = 0.9775`）与 **Stage 3（70 维零泄漏变量级全量对齐 `S3.0–S3.5`，`V-E5-LagCap = 0.9775` 窗口不变性 + 数据驱动图对照 + 泄漏取证 + 压力测试）均已全部完成并通过跨阶段校验**。
+Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 `E1–E5.1`，`test_178 Hit@1 = 0.9775`）、Stage 3（70 维零泄漏变量级全量对齐 `S3.0–S3.5`，`V-E5-LagCap = 0.9775`）与 **Stage 4（全量 86 维零泄漏在线空间 + 最小工艺先验自举建图与川大外部对齐 `S4.0–S4.4`，60 s 学成图 `0.6067 / Hit@3 0.9663`，600 s 学成图 `0.8820`，86 维晚期节点 `0/178` 劫持）均已完成并通过校验**。
 
-- [Stage 1 任务设计与验收](docs/stage1/README.md) · [Stage 2 五步消融文档](docs/stage2/README.md) · [Stage 3 路线总览](docs/stage3/README.md) · [**Stage 1–3 全景对齐总验收报告（S3.5）**](docs/stage3/stage3_final_summary.md)
+- [Stage 1 任务设计与验收](docs/stage1/README.md) · [Stage 2 五步消融文档](docs/stage2/README.md) · [Stage 3 路线总览](docs/stage3/README.md) · [Stage 1–3 全景总验收](docs/stage3/stage3_final_summary.md)
+- [**Stage 4 路线与总验收报告（S4.0–S4.4）**](docs/stage4/stage4_final_summary.md) · [与川大汇报逐项对齐核查](docs/stage4/sichuan-alignment.md)
 - [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
 
 ## 基础环境

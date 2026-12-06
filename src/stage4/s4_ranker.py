@@ -239,9 +239,12 @@ def rank_with_ve5_lagcap(
                     if other in anom and pk[other] == k_min:
                         cur[other] *= 0.2
 
-        # Conservative tie-aware ranking (exact match with S3.1)
+        # Conservative tie-aware ranking (exact match with S3.1; handles masked target safely)
         def best_rank_of(targets: set[str]) -> int:
-            best_v = min(targets, key=lambda v: (pk[v], -cur[v]))
+            avail = [v for v in targets if v in cur]
+            if not avail:
+                return len(vars_list) + 1
+            best_v = min(avail, key=lambda v: (pk[v], -cur[v]))
             b_pk, b_sc = pk[best_v], cur[best_v]
             strictly_better = 0
             tied_others = 0
