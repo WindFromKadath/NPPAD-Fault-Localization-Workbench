@@ -11,7 +11,7 @@ Stage 1（SGTR 双侧定位基线）、Stage 2（18 物理区域级五步消融 
 - [Stage 1 任务设计与验收](docs/stage1/README.md) · [Stage 2 五步消融文档](docs/stage2/README.md) · [Stage 3 路线总览](docs/stage3/README.md) · [Stage 1–3 全景总验收](docs/stage3/stage3_final_summary.md)
 - [**Stage 4 路线与总验收报告（S4.0–S4.4）**](docs/stage4/stage4_final_summary.md) · [FLB 零泄漏修复番外篇](docs/stage4/extra_flb_10class_repair.md) · [Stage 4 川大核查](docs/stage4/sichuan-alignment.md)
 - [**Stage 5 独立工况与全量收尾**](docs/stage5/README.md) · [12 类完整复测与收尾](docs/stage5/closeout.md) · [993 条全量复测](docs/stage5/full-replay.md) · [川大对齐量表](docs/stage5/sichuan-scorecard.md) · [参考论文对齐](docs/stage5/literature-alignment.md) · [独立变功率结果](docs/stage5/results.md)
-- [**Stage 6 事件日志对齐与故障传播链核验（已完成）**](docs/stage6/README.md) · [**三方配对验收总报告（确定性 vs DeepSeek vs Qwen3.5 9B）**](docs/stage6/dual-model-comparison.md) · [DeepSeek 详报](docs/stage6/deepseek-results.md) · [执行协议](docs/stage6/next-steps.md)
+- [**Stage 6 事件日志对齐与故障传播链核验（已完成）**](docs/stage6/README.md) · [**三方配对与 DeepSeek 2×2 消融总报告**](docs/stage6/dual-model-comparison.md) · [DeepSeek 详报](docs/stage6/deepseek-results.md) · [2×2 消融回执](docs/stage6/deepseek_ablation_receipt.json) · [执行协议](docs/stage6/next-steps.md)
 - [数据说明](data/README.md) · [三篇参考论文](docs/stage1/references.md) · [修改日志](CHANGELOG.md)
 
 ## 基础环境
