@@ -84,6 +84,14 @@ STRICT VERIFICATION RULES:
 6. `top3_reranked` MUST be an exact permutation of `top3_initial`. When evidence does not decisively conflict with `top3_initial[0]`, preserve `top3_reranked = top3_initial`. Keep `evidence_refs` and `summary` concise (1 short phrase per item).
 """
 
+DT_AWARE_ADDENDUM = """7. Discrete sampling-interval physics (`dt = 10 s`): Process measurements are sampled discretely every 10 s (e.g., 100 s, 110 s, 120 s), whereas event logs record sub-second timestamps. When a protection event timestamp falls inside the sub-frame interval `(first_breach_s - 10 s, first_breach_s)` (for example, between 100 s and 110 s), the initiating physical fault may have occurred earlier within that 10 s interval prior to the trip, and the first discrete sample at `first_breach_s` may already capture post-trip dynamics (such as rod drop after a fast high-flux trip). Still report raw timestamp ordering truthfully in `onset_vs_protection_checks`, but do NOT mechanically demote `top3_initial[0]` as a post-trip consequence solely because `event_time_s < first_breach_s` within that sub-frame gap; evaluate whether the protection trip itself physically implies a prior excursion in that candidate's subsystem.
+"""
+
+PROMPT_VERSIONS = {
+    "v1": SYSTEM_PROMPT,
+    "v2_dt_aware": SYSTEM_PROMPT + "\n" + DT_AWARE_ADDENDUM,
+}
+
 
 def load_stage6_inputs(out_dir: Path) -> tuple[dict[str, dict], dict[str, dict]]:
     manifest_rows = json.loads((out_dir / "s6_eval_manifest.json").read_text(encoding="utf-8"))
@@ -107,6 +115,12 @@ def select_tasks(eval_by_cid: dict[str, dict], mode: str) -> list[tuple[str, str
         for r in chosen:
             tasks.append((r["case_id"], "G1_meas_only"))
             tasks.append((r["case_id"], "G2_meas_plus_events"))
+        return tasks
+
+    if mode == "g2-stratified":
+        for r in rows:
+            if r["event_availability"] in ("has_early_events", "no_anchor") or r.get("in_stratified_zero_sample"):
+                tasks.append((r["case_id"], "G2_meas_plus_events"))
         return tasks
 
     if mode == "stratified":
@@ -163,7 +177,9 @@ def call_openai_compatible(
     api_key: str | None,
     model: str,
     packet: dict,
+    system_prompt: str = SYSTEM_PROMPT,
     reasoning_effort: str | None = "low",
+    disable_thinking: bool = False,
     timeout_s: float = 120.0,
     max_retries: int = 2,
 ) -> dict:
@@ -180,11 +196,13 @@ def call_openai_compatible(
         "model": model,
         "temperature": 0,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
         ],
     }
-    if reasoning_effort:
+    if disable_thinking:
+        payload_base["thinking"] = {"type": "disabled"}
+    elif reasoning_effort:
         payload_base["reasoning_effort"] = reasoning_effort
 
     headers = {"Content-Type": "application/json"}
@@ -193,7 +211,7 @@ def call_openai_compatible(
 
     last_err = None
     use_json_format = True
-    use_reasoning_effort = bool(reasoning_effort)
+    use_reasoning_effort = bool(reasoning_effort) and not disable_thinking
     for attempt in range(1, max_retries + 2):
         payload = dict(payload_base)
         if not use_reasoning_effort:
@@ -615,7 +633,9 @@ def run_runner(args: argparse.Namespace) -> dict:
                 "(or MAGPIE_BASE_URL / OPENAI_BASE_URL) or pass --base-url."
             )
 
-    jsonl_path = out_dir / f"s6_{prefix}_{args.mode}_records.jsonl"
+    system_prompt = PROMPT_VERSIONS[args.prompt_version]
+    file_prefix = f"s6_{prefix}_{args.tag}" if args.tag else f"s6_{prefix}"
+    jsonl_path = out_dir / f"{file_prefix}_{args.mode}_records.jsonl"
     existing: dict[tuple[str, str], dict] = {}
     if jsonl_path.exists() and not args.no_resume:
         with jsonl_path.open(encoding="utf-8") as handle:
@@ -627,7 +647,8 @@ def run_runner(args: argparse.Namespace) -> dict:
 
     pending = [(cid, grp) for cid, grp in tasks if (cid, grp) not in existing]
     print(
-        f"{prefix.capitalize()} runner: mode={args.mode} model={model} total_tasks={len(tasks)} "
+        f"{prefix.capitalize()} runner: mode={args.mode} tag={args.tag or 'default'} prompt={args.prompt_version} "
+        f"no_think={args.deepseek_no_think} model={model} total_tasks={len(tasks)} "
         f"resumed={len(existing)} pending={len(pending)} workers={args.workers}",
         flush=True,
     )
@@ -666,7 +687,9 @@ def run_runner(args: argparse.Namespace) -> dict:
                 api_key=api_key,
                 model=model,
                 packet=pkt,
+                system_prompt=system_prompt,
                 reasoning_effort=args.reasoning_effort,
+                disable_thinking=args.deepseek_no_think,
                 timeout_s=args.timeout,
                 max_retries=args.retries,
             )
@@ -707,11 +730,12 @@ def run_runner(args: argparse.Namespace) -> dict:
                         print(f"{prefix.capitalize()} progress: {done_n}/{len(pending)}", flush=True)
 
     ordered_records = [existing[t] for t in tasks if t in existing]
-    summary = build_paired_summary(ordered_records, eval_by_cid, f"{prefix}:{model}", args.mode)
-    (out_dir / f"s6_{prefix}_{args.mode}_summary.json").write_text(
+    runner_label = f"{prefix}:{model}" + (f":{args.tag}" if args.tag else "")
+    summary = build_paired_summary(ordered_records, eval_by_cid, runner_label, args.mode)
+    (out_dir / f"{file_prefix}_{args.mode}_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    (out_dir / f"s6_{prefix}_{args.mode}_report.md").write_text(
+    (out_dir / f"{file_prefix}_{args.mode}_report.md").write_text(
         render_markdown_report(summary), encoding="utf-8"
     )
     return summary
@@ -721,11 +745,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=WORKBENCH / "outputs/stage6")
     parser.add_argument("--runner", choices=("deterministic", "deepseek", "ollama"), default="deterministic")
-    parser.add_argument("--mode", choices=("smoke", "stratified", "full"), default="smoke")
+    parser.add_argument("--mode", choices=("smoke", "g2-stratified", "stratified", "full"), default="smoke")
+    parser.add_argument("--prompt-version", choices=tuple(PROMPT_VERSIONS), default="v1")
+    parser.add_argument("--tag", default=None, help="Optional filename/report tag to isolate ablation outputs.")
     parser.add_argument("--base-url", default=None)
     parser.add_argument("--model", default=None)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--reasoning-effort", default="low")
+    parser.add_argument("--deepseek-no-think", action="store_true", help="Send thinking={type:disabled} to DeepSeek.")
     parser.add_argument("--ollama-think", action="store_true", help="Enable Ollama thinking mode (default false).")
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--timeout", type=float, default=180.0)

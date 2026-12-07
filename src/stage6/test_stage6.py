@@ -9,7 +9,13 @@ WORKBENCH = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORKBENCH / "src/stage6"))
 
 from build_s6_evidence import parse_report_events, scan_packet_for_leaks  # noqa: E402
-from run_s6_deepseek import compact_packet_for_llm, extract_json_payload  # noqa: E402
+from run_s6_deepseek import (  # noqa: E402
+    DT_AWARE_ADDENDUM,
+    PROMPT_VERSIONS,
+    compact_packet_for_llm,
+    extract_json_payload,
+    select_tasks,
+)
 from s6_verifier import (  # noqa: E402
     run_deterministic_verifier,
     score_record_against_oracle,
@@ -162,6 +168,30 @@ class Stage6Test(unittest.TestCase):
         self.assertEqual(compact["local_subgraph"][0]["edge_id"], "E99")
         parsed = extract_json_payload("```json\n{\"case_id\": \"CASE_0001\"}\n```")
         self.assertEqual(parsed["case_id"], "CASE_0001")
+
+    def test_prompt_versions_and_g2_stratified_selection(self):
+        self.assertIn("v1", PROMPT_VERSIONS)
+        self.assertIn("v2_dt_aware", PROMPT_VERSIONS)
+        self.assertTrue(PROMPT_VERSIONS["v2_dt_aware"].startswith(PROMPT_VERSIONS["v1"]))
+        self.assertIn("dt = 10 s", DT_AWARE_ADDENDUM)
+        for leaked_cls in ("RW", "RI", "LOCA", "FLB", "SLBIC", "SGATR", "SGBTR"):
+            self.assertNotIn(leaked_cls, DT_AWARE_ADDENDUM)
+
+        eval_by_cid = {
+            "CASE_0001": {"case_id": "CASE_0001", "event_availability": "has_early_events", "in_stratified_zero_sample": False},
+            "CASE_0002": {"case_id": "CASE_0002", "event_availability": "no_early_event", "in_stratified_zero_sample": True},
+            "CASE_0003": {"case_id": "CASE_0003", "event_availability": "no_early_event", "in_stratified_zero_sample": False},
+            "CASE_0004": {"case_id": "CASE_0004", "event_availability": "no_anchor", "in_stratified_zero_sample": False},
+        }
+        g2_tasks = select_tasks(eval_by_cid, "g2-stratified")
+        self.assertEqual(
+            g2_tasks,
+            [
+                ("CASE_0001", "G2_meas_plus_events"),
+                ("CASE_0002", "G2_meas_plus_events"),
+                ("CASE_0004", "G2_meas_plus_events"),
+            ],
+        )
 
 
 if __name__ == "__main__":

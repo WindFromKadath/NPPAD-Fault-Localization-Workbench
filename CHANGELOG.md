@@ -1,5 +1,11 @@
 # 修改日志
 
+## 2026-12-07 — Stage 6 DeepSeek 2×2 因子消融（思考模式开关 × `dt = 10 s` 采样间隔感知）
+
+- 在 `src/stage6/run_s6_deepseek.py` 扩展 `--deepseek-no-think`（实测 `thinking={"type":"disabled"}` 严格令 `reasoning_tokens = 0`）、`--prompt-version v2_dt_aware`（仅客观告知 `dt = 10 s` 离散采样与亚秒事件日志的物理采样关系，零事故类硬编码，已入单元测试）与 `--mode g2-stratified`，在全部 `400` 条 `G2` 分层样本上补齐三组新实验臂（[消融回执](docs/stage6/deepseek_ablation_receipt.json)）：
+  - **同口径非思考公平对照（`v1_nothink` vs `Qwen3.5 9B think=false`）**：在完全相同 `v1` 提示词且均关闭思考下，`DeepSeek v1_nothink` 取得 `Schema 400/400`、`O1–O4 100%`、有事件层 `325/339 (95.87%, +37/-6)`、`RW 98/98 (0 回归)`，证伪“Qwen3.5 9B 落后仅因关闭思考”，将其主要短板精确定位为 9B 量化模型的规则执行解耦（`RI 0/37`）与池外字面替换（`25` 例），仅 `3/60` 零事件占位符引用属典型幻觉。
+  - **2×2 过度思考悖论与修复**：告知 `dt = 10 s` 但保留思考（`v2_dt_low`）仅将 `RW` 回归由 `-29` 略降至 `-23`（`308/339 = 90.86%`，思考 token 反而升至 `1.39M`）；而**关闭思考 + `dt = 10 s` 采样感知（`v2_dt_nothink`）**同时清零全部 `29` 例 `RW` 与 `5` 例 `RI` 回归，达成 **`O1–O4 100%`、`Schema 400/400`、`RI 55/55`、`RW 98/98`、有事件层 `330/339 (97.35%, +37/-1)`、Test `66/69 (95.65%, +6/-1)`**（仅余 `LR_084` 1 例误改，较确定性基线 `331/339` 仅差 1 例，且中位延迟由 `42.6 s` 降至 `12.0 s`、输出 token 省 `71%`）。
+
 ## 2026-12-07 — Stage 6 双模型交叉对照完赛（RTX 4090 Qwen3.5 9B 1,389 次分层回放）
 
 - 在 BitaHub RTX 4090（24 GB）部署 `Ollama v0.40.21`（12 并发、Flash Attention、`q8_0` KV Cache、`num_ctx=12288`，100% 驻留 GPU 仅占 `10.1 GB`），以与 DeepSeek 完全一致的契约与提示词完成 **`qwen3.5:9b`（`think=false`、`temperature=0`）1,389 次分层配对回放**（`1,391` 条记录，HTTP/超时/截断失败 `0`）。
