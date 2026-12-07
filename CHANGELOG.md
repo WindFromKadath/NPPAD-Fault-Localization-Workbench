@@ -1,5 +1,10 @@
 # 修改日志
 
+## 2026-12-07 — Stage 6 双模型交叉对照完赛（RTX 4090 Qwen3.5 9B 1,389 次分层回放）
+
+- 在 BitaHub RTX 4090（24 GB）部署 `Ollama v0.40.21`（12 并发、Flash Attention、`q8_0` KV Cache、`num_ctx=12288`，100% 驻留 GPU 仅占 `10.1 GB`），以与 DeepSeek 完全一致的契约与提示词完成 **`qwen3.5:9b`（`think=false`、`temperature=0`）1,389 次分层配对回放**（`1,391` 条记录，HTTP/超时/截断失败 `0`）。
+- 完成 [**三方配对验收总报告**](docs/stage6/dual-model-comparison.md) 与 [Qwen3.5 9B 回执](docs/stage6/ollama_qwen35_9b_stratified_receipt.json)：`qwen3.5:9b` Schema 合法率 `1,365/1,391 (98.13%)`，`G2` 合法子集 `O1/O2 = 312/313 (99.7%)`、`O3 = 283/283 (100%)`、`O4 = 57/60 (95.0%)`，同时清晰暴露非思考 9B 模型在 `RI` 规则执行解耦（`0/37`）与 `25` 例池外 `VOL` 越界改写上的能力边界，与 DeepSeek `RW` 亚帧混叠回归（`-29`）和确定性基线（`+37/-0`）共同确立“确定性物理门控兜底排序 + 强模型分支核验”的最终方案。
+
 ## 2026-12-07 — Stage 6 事件日志对齐、确定性核验基线与 DeepSeek 分层配对回放
 
 - 构建 Stage 6 零第三方依赖流水线（`src/stage6/`）：匿名化 991 条主回放清单（`339` 有早期事件、`651` 零早期事件、`1` 缺锚点 `SLBIC_001`）、9 类非 `Malfunction` 事件解析器（过滤 `Malfunction # 9`、零泄漏扫描 `PASS`）、在线证据包生成器（锁定 `static_online_replay.json` + 10 点因果残差）、确定性传播链核验器与程序化 Oracle `O1–O4` 评分器。

@@ -1,0 +1,64 @@
+{
+  "protocol": "s6-event-verification-v1",
+  "date": "2026-12-07",
+  "branch": "stage6-event-verification",
+  "runner": "ollama:qwen3.5:9b",
+  "mode": "stratified",
+  "compute_host": "bitahub_rtx4090_24gb",
+  "ollama_version": "0.40.21",
+  "model_requested": "qwen3.5:9b",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "quantization": "Q4_K_M",
+  "model_returned_counts": {
+    "qwen3.5:9b": 1389,
+    "skipped_no_anchor": 2
+  },
+  "temperature": 0,
+  "think": false,
+  "num_ctx": 12288,
+  "ollama_num_parallel": 12,
+  "ollama_flash_attention": true,
+  "ollama_kv_cache_type": "q8_0",
+  "gpu_offload": "100% GPU (10120 / 24564 MiB)",
+  "workers": 12,
+  "total_records": 1391,
+  "api_calls": 1389,
+  "http_or_timeout_failures": 0,
+  "schema_valid_total": 1365,
+  "schema_valid_rate": 0.9813,
+  "failures": {
+    "schema_violation:top3_reranked_not_permutation_of_top3_initial": 25,
+    "schema_violation:missing_field:top3_initial,missing_field:top3_reranked,missing_field:unresolved_items": 1
+  },
+  "usage_totals": {
+    "prompt_tokens": 6606289,
+    "completion_tokens": 1194810,
+    "latency_avg_s": 78.5,
+    "latency_p50_s": 76.9,
+    "latency_p95_s": 148.8,
+    "latency_max_s": 174.1,
+    "wall_clock_approx_min": 156
+  },
+  "headline_metrics": {
+    "qwen_g1_all991_hit1": "719/991 (72.55%, +0/-0)",
+    "qwen_g2_early339_hit1": "268/339 (79.06%, +0/-26)",
+    "qwen_g2_test69_hit1": "56/69 (81.16%, +0/-5)",
+    "qwen_g2_oracle_O1": "312/339 (92.0%; 312/313 on schema-valid)",
+    "qwen_g2_oracle_O2": "312/339 (92.0%; 312/313 on schema-valid)",
+    "qwen_g2_oracle_O3": "283/309 (91.6%; 283/283 on schema-valid)",
+    "qwen_g2_oracle_O4_sample60": "57/60 (95.0%)",
+    "qwen_g1_vs_g2_early339_flips": {
+      "both_right": 268,
+      "both_wrong": 45,
+      "g1_right_to_g2_wrong": 26
+    },
+    "qwen_g1_vs_g2_zero60_repeatability": {
+      "same_top3": 60
+    }
+  },
+  "artifact_sha256": {
+    "s6_eval_manifest.json": "5a456775935f8fd311d8a4b0a5206fb5252b2ca5a59bcfc16f5815c80808648c",
+    "s6_evidence_packets.jsonl": "93e74cb0acdd17f893217366461618c981eb3778a444d3b17554077d84b408c3",
+    "s6_ollama_stratified_summary.json": "b345ee5ea7e16a42f732675b1bf3237773a5727fca93dd2bcf116dd436297f26"
+  }
+}

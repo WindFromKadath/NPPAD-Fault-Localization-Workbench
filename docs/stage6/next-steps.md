@@ -52,4 +52,4 @@
 4. **正式回放与配对统计。** 用冻结配置先跑确定性核验基线，再跑两路模型（先 `--mode stratified` 验证稳定，再按耗时决定是否补齐 `--mode full`）。**先看传播链核验主指标（`O1–O4`），再看定位次指标**（首报及时严格 Hit@1、由错变对与由对变错）。分层报告：991 条总体、Train/Dev/Test 原切分、339 条有早期事件层（含 45 条错例与 294 条防误改对照）、651 条无早期事件防幻觉/稳定性层，以及 Test 8 条错例与 61 条命中对照。
 5. **归档位置。** 实现代码与单元测试放在 `src/stage6/`；匿名清单、证据包、逐例模型输出、失败记录与配对汇总保存在 `outputs/stage6/`（Git 忽略）；协议回执、复跑摘要与验收报告归档于 `docs/stage6/`。 [逐例输出入口](../../src/stage5/run_stage5_closeout.py)
 
-当前已完成确定性核验基线（991×2）与 OpenCode Go DeepSeek 分层回放（1,389 次请求），详实数据与 `RW` 亚帧停堆混叠分析见 [**DeepSeek 分层配对核验结果**](deepseek-results.md) 与 [复跑回执](deepseek_stratified_receipt.json)；本地 Ollama `qwen3.5:9b` 对照及可选的 591 条无事件组 2 补齐可按同一契约接续执行。
+本轮确定性核验基线（991×2）、OpenCode Go DeepSeek 分层回放（1,389 次）与 RTX 4090 Ollama `qwen3.5:9b` 分层回放（1,389 次）已全部完成并验收，完整三方对照与机理剖析见 [**三方配对验收总报告**](dual-model-comparison.md)（回执：[DeepSeek](deepseek_stratified_receipt.json) · [Qwen3.5 9B](ollama_qwen35_9b_stratified_receipt.json)）。

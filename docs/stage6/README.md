@@ -1,8 +1,8 @@
 # Stage 6 事件日志对齐与故障传播链核验
 
-[下一步工作参考 · 991 条主回放与双模型配对测试](next-steps.md) · [**DeepSeek 分层配对核验结果（1,389 次请求已完赛）**](deepseek-results.md)
+[下一步工作参考 · 991 条主回放与双模型配对测试](next-steps.md) · [**三方配对验收总报告（确定性 vs DeepSeek vs Qwen3.5 9B）**](dual-model-comparison.md) · [DeepSeek 单路详报](deepseek-results.md)
 
-当前状态：**确定性基线（991×2）与 DeepSeek 分层回放（1,389 次请求）已完成并验收**；本地 Qwen3.5 9B 交叉对照待后续补跑。Stage 6 读取 Stage 5 已冻结的 86 路测量、传播图和候选根因。研究问题是，在相同诊断时刻和候选范围内，加入已对齐的事件记录后，能否核清先发异常与后续保护动作的顺序、触发条件和受影响设备。Stage 5 的排序结果和协议用作配对基线。 [Stage 5 协议](../stage5/README.md) · [全量复测与逐例产物](../stage5/full-replay.md)
+当前状态：**Stage 6 全流程已完成（确定性基线 991×2 + DeepSeek 1,389 次分层 + RTX 4090 Qwen3.5 9B 1,389 次分层，全部验收归档）**。Stage 6 读取 Stage 5 已冻结的 86 路测量、传播图和候选根因。研究问题是，在相同诊断时刻和候选范围内，加入已对齐的事件记录后，能否核清先发异常与后续保护动作的顺序、触发条件和受影响设备。Stage 5 的排序结果和协议用作配对基线。 [Stage 5 协议](../stage5/README.md) · [全量复测与逐例产物](../stage5/full-replay.md)
 
 ## 已核查的数据
 
