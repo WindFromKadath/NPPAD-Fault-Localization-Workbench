@@ -1,5 +1,12 @@
 # 修改日志
 
+## 2026-12-07 — Stage 6 事件日志对齐、确定性核验基线与 DeepSeek 分层配对回放
+
+- 构建 Stage 6 零第三方依赖流水线（`src/stage6/`）：匿名化 991 条主回放清单（`339` 有早期事件、`651` 零早期事件、`1` 缺锚点 `SLBIC_001`）、9 类非 `Malfunction` 事件解析器（过滤 `Malfunction # 9`、零泄漏扫描 `PASS`）、在线证据包生成器（锁定 `static_online_replay.json` + 10 点因果残差）、确定性传播链核验器与程序化 Oracle `O1–O4` 评分器。
+- 完成 991 条全量确定性基线验收：`O1–O4` 全部 100%，全量首报严格 Hit@1 由 `719/991 (72.55%)` 提升至 `756/991 (76.29%, +37/-0)`，有早期事件层达 `331/339 (97.64%)`，`RI` 全部 37 例在线错例修复且零误改。
+- 完成本机 Magpie OpenCode Go DeepSeek（`opencode-go/deepseek-v4.1-flash`，`temperature=0`、`reasoning_effort="low"`）1,389 次分层配对回放（`1,391` 条记录，Schema 合法率 `1,390/1,391 = 99.93%`）：主指标 `O1 (339/339)`、`O2 (339/339)`、`O3 (309/309)`、`O4 (60/60)` 全部 100%；`G1` 全量 `752/991 (+33/-0)`，`G2` 修复全部 37 例 `RI`（`+9` 优于 `G1`）同时暴露 `RW` 的 29 例亚帧快停堆（`101.5–102.5 s < 110 s`）采样混叠回归机制。[Stage 6 DeepSeek 验收报告](docs/stage6/deepseek-results.md) · [复跑回执](docs/stage6/deepseek_stratified_receipt.json)
+- 完成本机 Ollama `qwen3.5:9b`（`think=false`）12 例同契约冒烟对照与 `num_ctx=8192` 速度基准，待选定规模后补跑全量交叉对照。
+
 ## 2026-12-06 — Stage 5 工程收尾、川大对照图与文献对齐归档
 
 - 归档全量对比柱状图 [stage5-sichuan-full-replay.png](docs/stage5/figures/stage5-sichuan-full-replay.png) 与 [Stage 5 川大对齐量表](docs/stage5/sichuan-scorecard.md)，统一核心方法全称（基于最小工艺骨架与事故接口假设的长窗稳筛定向图、被动安全壳边界质量与能量守恒排他规则）。
